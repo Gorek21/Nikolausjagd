@@ -45,5 +45,6 @@ Web-App „Nikolausjagd“ (Schnitzeljagd), später auf Webhosting hochladbar.
 - [x] **6. Schieberegler**: Rot endet mit gerader Kante in der Mitte des Knopfs, in Ruhestellung unsichtbar.
 - [x] **7. Mützen-Knopf füllt den Schieberegler** (Höhe), Rot endet weiter in der Knopfmitte
 - [x] **8. Code: Layout fest** – Ablage hat feste Höhe für alle Klötze (Knöpfe springen nicht hoch), kein versehentliches „Neu eintippen“ nach dem Antippen eines Klotzes
-- [ ] **9. Auf GitHub hochladen** (Gorek21/Nikolausjagd, main, inkl. PROJEKTSTATUS.md)
-  - Push schlug fehl: keine GitHub-Anmeldung auf dem Laptop. Commit 85cfbb6 liegt lokal bereit.
+- [x] **9. Auf GitHub hochladen** (Gorek21/Nikolausjagd, main, inkl. PROJEKTSTATUS.md)
+  - Vom Nutzer selbst gepusht, origin/main = 73cf408.
+- [ ] **10. GitHub Pages**: Workflow, der nur die App-Dateien (ohne PROJEKTSTATUS.md) veröffentlicht. Fertig, wenn die Seite unter https://gorek21.github.io/Nikolausjagd/ erreichbar ist.
