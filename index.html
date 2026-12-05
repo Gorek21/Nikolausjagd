@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F2A1D">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nikolausjagd</title>
+  <meta name="description" content="Eine Schnitzeljagd durchs Haus. Ho, ho, ho!">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 52 C14 22 34 8 52 16 C44 22 42 34 44 44 Z' fill='%23C8102E'/%3E%3Crect x='4' y='48' width='46' height='10' rx='5' fill='%23F3F6F1'/%3E%3Ccircle cx='54' cy='16' r='7' fill='%23F3F6F1'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Wiederverwendbare Grafiken -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Tannenzweig, waagerecht -->
+    <symbol id="zweig" viewBox="0 0 240 60">
+      <path d="M2 30 C60 26 120 34 238 28" stroke="#5A3A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g stroke-linecap="round" stroke-width="3.2" fill="none">
+        <g stroke="#2F6B45">
+          <path d="M14 30 l-8 -16"/><path d="M14 30 l-8 16"/><path d="M30 29 l-7 -18"/><path d="M30 30 l-7 18"/>
+          <path d="M48 29 l-6 -19"/><path d="M48 30 l-6 19"/><path d="M66 29 l-5 -20"/><path d="M66 30 l-5 20"/>
+          <path d="M84 30 l-5 -20"/><path d="M84 31 l-5 20"/><path d="M102 30 l-5 -21"/><path d="M102 31 l-5 21"/>
+          <path d="M120 31 l-5 -21"/><path d="M120 31 l-5 21"/><path d="M138 30 l-5 -21"/><path d="M138 31 l-5 21"/>
+          <path d="M156 30 l-5 -20"/><path d="M156 30 l-5 20"/><path d="M174 29 l-5 -20"/><path d="M174 30 l-5 20"/>
+          <path d="M192 29 l-6 -19"/><path d="M192 29 l-6 19"/><path d="M210 28 l-6 -18"/><path d="M210 29 l-6 18"/>
+          <path d="M228 28 l-6 -15"/><path d="M228 28 l-6 15"/>
+        </g>
+        <g stroke="#3F8A5A">
+          <path d="M22 30 l-6 -13"/><path d="M40 30 l-5 15"/><path d="M57 29 l-4 -16"/><path d="M75 30 l-4 17"/>
+          <path d="M93 30 l-4 -17"/><path d="M111 31 l-4 17"/><path d="M129 31 l-4 -17"/><path d="M147 30 l-4 17"/>
+          <path d="M165 30 l-4 -16"/><path d="M183 29 l-4 16"/><path d="M201 29 l-5 -15"/><path d="M219 28 l-5 14"/>
+        </g>
+      </g>
+    </symbol>
+
+    <!-- Glöckchen -->
+    <symbol id="glocke" viewBox="0 0 60 70">
+      <path d="M30 8 C16 8 12 22 12 34 C12 44 8 48 4 52 L56 52 C52 48 48 44 48 34 C48 22 44 8 30 8 Z" fill="#C8102E" stroke="#5E0716" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M19 24 C20 17 24 13 29 12" stroke="#F3F6F1" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>
+      <rect x="2" y="50" width="56" height="7" rx="3.5" fill="#E6B33D" stroke="#5E0716" stroke-width="2.5"/>
+      <circle cx="30" cy="62" r="6" fill="#E6B33D" stroke="#5E0716" stroke-width="2.5"/>
+      <circle cx="30" cy="6" r="4.5" fill="none" stroke="#E6B33D" stroke-width="3"/>
+    </symbol>
+
+    <!-- Nikolausmütze -->
+    <symbol id="muetze" viewBox="0 0 120 90">
+      <path d="M14 66 C20 30 52 6 86 10 C104 12 112 26 108 44 C100 34 90 30 80 34 C72 44 72 56 74 66 Z" fill="#C8102E" stroke="#5E0716" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M40 30 C52 20 66 16 78 18" stroke="#E4344E" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <rect x="6" y="60" width="78" height="20" rx="10" fill="#F3F6F1" stroke="#C9D2C6" stroke-width="2"/>
+      <circle cx="108" cy="48" r="10" fill="#F3F6F1" stroke="#C9D2C6" stroke-width="2"/>
+    </symbol>
+
+    <!-- Geschenkschleife -->
+    <symbol id="schleife" viewBox="0 0 100 50">
+      <path d="M50 30 C34 8 8 4 10 22 C12 36 34 34 50 30 Z" fill="currentColor" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+      <path d="M50 30 C66 8 92 4 90 22 C88 36 66 34 50 30 Z" fill="currentColor" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+      <path d="M48 32 L36 50 M52 32 L64 50" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="50" cy="30" r="7" fill="currentColor" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#app">Zum Inhalt springen</a>
+
+<!-- Fortschritt: eine Glocke je Station -->
+<header class="topbar" id="topbar" hidden>
+  <ol class="progress" id="progress" aria-label="Fortschritt"></ol>
+  <button class="icon-btn" id="resetBtn" type="button" aria-label="Jagd neu starten">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+
+<main id="app">
+
+  <!-- 0 · Intro -->
+  <section class="screen screen--intro" data-step="intro" aria-labelledby="t-intro">
+    <div class="garland" aria-hidden="true"><svg><use href="#zweig"/></svg><svg><use href="#zweig"/></svg></div>
+    <div class="bells" id="bells" aria-hidden="true">
+      <span class="bell bell--l"><svg viewBox="0 0 60 70"><use href="#glocke"/></svg></span>
+      <span class="bell bell--r"><svg viewBox="0 0 60 70"><use href="#glocke"/></svg></span>
+    </div>
+    <div class="snow" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 id="t-intro" class="intro__title">
+        <span class="intro__ho"><svg class="intro__hat" viewBox="0 0 120 90" aria-hidden="true"><use href="#muetze"/></svg>Ho, ho, ho!</span>
+        <span class="intro__q">Bist du bereit für die Nikolausjagd?</span>
+      </h1>
+      <p class="intro__lead">Es ist okay, wenn du Angst hast. Aber es gibt ein süßes Ende.</p>
+      <button class="btn btn--red" type="button" data-next>Ich bin bereit</button>
+    </div>
+  </section>
+
+  <!-- 1 · Start mit Schieberegler -->
+  <section class="screen screen--start" data-step="start" aria-labelledby="t-start">
+    <div class="garland" aria-hidden="true"><svg><use href="#zweig"/></svg><svg><use href="#zweig"/></svg></div>
+    <div class="center">
+      <h2 id="t-start" class="h-display">Bist du bereit für den ersten Hinweis?</h2>
+      <p class="lead">Lass uns die Jagd beginnen.</p>
+      <div class="slide" id="slide">
+        <span class="slide__label" aria-hidden="true">Mütze nach rechts schieben</span>
+        <button class="slide__knob" id="slideKnob" type="button" aria-label="Jagd beginnen">
+          <svg viewBox="0 0 120 90" aria-hidden="true"><use href="#muetze"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Hinweis 1: Bildausschnitt -->
+  <section class="screen screen--image" data-step="bild" aria-labelledby="t-bild">
+    <button class="crop" id="crop" type="button" aria-label="Bild groß ansehen">
+      <img id="cropImg" alt="Ausschnitt eines Ortes im Haus" draggable="false">
+      <span class="crop__hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Antippen zum Vergrößern
+      </span>
+    </button>
+    <div class="sheet">
+      <h2 id="t-bild" class="h-display h-display--sm">Finde den Ort, der oben gezeigt ist.</h2>
+      <p>Dort liegt der Hinweis, der dich zum nächsten Ort führt.</p>
+
+      <details class="drop" id="dropWeak">
+        <summary>Ist das zu schwer?</summary>
+        <div class="drop__body">
+          <p class="taunt">Ach, du bist ja ein Weichei.</p>
+          <p class="muted" id="lockText">Na gut. Tippe aufs Schloss.</p>
+          <button class="lock" id="lock" type="button" aria-label="Schlüssel ins Schloss stecken">
+            <svg viewBox="0 0 220 150" aria-hidden="true">
+              <g class="lock__shackle"><path d="M58 70 V44 a32 32 0 0 1 64 0 V70" fill="none" stroke="#1B1B1B" stroke-width="17" stroke-linecap="round"/><path d="M58 70 V44 a32 32 0 0 1 64 0 V70" fill="none" stroke="#B9C2C9" stroke-width="10" stroke-linecap="round"/></g>
+              <rect x="36" y="64" width="108" height="78" rx="16" fill="#E6B33D" stroke="#1B1B1B" stroke-width="5"/>
+              <path d="M48 76 h40" stroke="#F6D57E" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="90" cy="98" r="10" fill="#1B1B1B"/><path d="M86 102 l-4 22 h16 l-4 -22 z" fill="#1B1B1B"/>
+              <g class="lock__key">
+                <g class="lock__key-turn">
+                  <path d="M90 104 h52" stroke="#1B1B1B" stroke-width="13" stroke-linecap="round"/>
+                  <path d="M90 104 h52" stroke="#E6B33D" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M102 104 v10 M112 104 v7" stroke="#1B1B1B" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="160" cy="104" r="19" fill="#E6B33D" stroke="#1B1B1B" stroke-width="5"/>
+                  <circle cx="160" cy="104" r="7" fill="#183D2A" stroke="#1B1B1B" stroke-width="3"/>
+                </g>
+              </g>
+            </svg>
+          </button>
+          <p class="unlocked-msg" id="unlockedMsg" hidden>Aufgesperrt! Das Bild oben zeigt jetzt mehr.</p>
+        </div>
+      </details>
+
+      <details class="drop" id="dropKitchen" hidden>
+        <summary>Immer noch keine Ahnung?</summary>
+        <div class="drop__body"><p class="big-answer">In der Küche.</p></div>
+      </details>
+
+      <button class="btn btn--red btn--block" type="button" data-next>Hinweis gefunden</button>
+    </div>
+  </section>
+
+  <!-- 3 · Hinweis 2: Geschenke -->
+  <section class="screen screen--gifts" data-step="geschenke" aria-labelledby="t-gifts">
+    <div class="gifts" id="gifts">
+      <div class="gift-slide gift-slide--head">
+        <div class="garland" aria-hidden="true"><svg><use href="#zweig"/></svg><svg><use href="#zweig"/></svg></div>
+        <h2 id="t-gifts" class="h-display">Bist du bereit für den nächsten Hinweis?</h2>
+        <p class="lead">Vier Geschenke warten auf dich. Halte eins gedrückt, bis die Schleife aufgeht.</p>
+        <span class="scroll-cue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+      <!-- Geschenke werden per JS eingefügt -->
+      <div class="gift-slide gift-slide--end">
+        <p class="lead">Alles ausgepackt? Dann such den Hinweis.</p>
+        <button class="btn btn--red" type="button" data-next>Hinweis gefunden</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Hinweis 3: Couch -->
+  <section class="screen screen--couch" data-step="couch" aria-labelledby="t-couch">
+    <div class="garland" aria-hidden="true"><svg><use href="#zweig"/></svg><svg><use href="#zweig"/></svg></div>
+    <div class="center">
+      <h2 id="t-couch" class="h-display">Hast du den Hinweis aus der geflochtenen Box?</h2>
+      <p class="lead">Dann befolge ihn.</p>
+      <details class="drop drop--light">
+        <summary>Ich komme nicht weiter</summary>
+        <div class="drop__body">
+          <p>Schau in der Nähe der Couch nach weiteren Hinweisen. Sie sind so versteckt, dass du sie eigentlich nur erfühlen kannst.</p>
+        </div>
+      </details>
+      <button class="btn btn--red" type="button" data-next>Ich habe den Bösewicht gefunden</button>
+    </div>
+  </section>
+
+  <!-- 5 · Fahndungsfoto -->
+  <section class="screen screen--camera" data-step="foto" aria-labelledby="t-foto">
+    <div class="center">
+      <h2 id="t-foto" class="h-display">Fotografiere den Bösewicht!</h2>
+      <p class="lead">Mach ein Fahndungsfoto, damit er der Polizei bekannt ist.</p>
+      <div class="mugshot" id="mugshot">
+        <div class="mugshot__lines" aria-hidden="true"></div>
+        <video id="camVideo" playsinline muted></video>
+        <img id="camPhoto" alt="Dein Fahndungsfoto vom Weihnachtsmann" hidden>
+        <div class="mugshot__empty" id="camEmpty">
+          <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M6 16h8l4-6h12l4 6h8v24H6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        </div>
+        <div class="mugshot__plate" aria-hidden="true">GESUCHT<br><small>Internet-Dieb</small></div>
+        <div class="flash" id="flash" aria-hidden="true"></div>
+      </div>
+      <p class="cam-error" id="camError" role="status" hidden></p>
+      <div class="actions" id="camActions">
+        <button class="btn btn--red" type="button" id="camOpen">Kamera öffnen</button>
+        <button class="btn btn--red shutter" type="button" id="camShoot" hidden>Foto aufnehmen</button>
+        <label class="btn btn--ghost" id="camFileLabel" hidden>
+          Foto mit Handy-Kamera aufnehmen
+          <input type="file" accept="image/*" capture="environment" id="camFile" class="visually-hidden">
+        </label>
+        <button class="btn btn--ghost" type="button" id="camRetake" hidden>Nochmal</button>
+        <button class="btn btn--red" type="button" id="camSend" hidden>An die Polizei senden</button>
+      </div>
+      <div class="sending" id="sending" hidden>
+        <p>Wird an die Polizeiwache am Nordpol übermittelt …</p>
+        <div class="sending__bar"><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Nachricht von Rudolf -->
+  <section class="screen screen--rudolf" data-step="rudolf" aria-labelledby="t-rudolf">
+    <div class="chat">
+      <div class="chat__head">
+        <svg class="chat__avatar" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="31" fill="#183D2A"/>
+          <path d="M18 14 l-4 -8 M18 14 l-8 -2 M18 14 l2 -9 M46 14 l4 -8 M46 14 l8 -2 M46 14 l-2 -9" stroke="#C9A06A" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="32" cy="36" rx="16" ry="19" fill="#8A5A3B"/>
+          <ellipse cx="16" cy="24" rx="6" ry="4" fill="#8A5A3B" transform="rotate(-30 16 24)"/>
+          <ellipse cx="48" cy="24" rx="6" ry="4" fill="#8A5A3B" transform="rotate(30 48 24)"/>
+          <ellipse cx="32" cy="44" rx="10" ry="8" fill="#C9A06A"/>
+          <circle cx="25" cy="30" r="2.6" fill="#1B1B1B"/><circle cx="39" cy="30" r="2.6" fill="#1B1B1B"/>
+          <circle cx="32" cy="40" r="6" fill="#E1062C"/><circle cx="30" cy="38" r="1.8" fill="#FFB3BF"/>
+          <path d="M20 12 h24 l-3 -6 h-18 z" fill="#1F3A6B"/><rect x="18" y="11" width="28" height="4" rx="2" fill="#16294C"/><circle cx="32" cy="8" r="2" fill="#E6B33D"/>
+        </svg>
+        <div>
+          <h2 id="t-rudolf" class="chat__name">Rudolf</h2>
+          <p class="chat__sub">Polizeiwache Nordpol</p>
+        </div>
+      </div>
+      <div class="chat__log" id="chatLog" aria-live="polite"></div>
+      <div class="chat__actions">
+        <button class="btn btn--ghost" type="button" id="tipBtn" hidden>Noch ein Tipp, Rudolf?</button>
+        <button class="btn btn--red" type="button" id="toCode" hidden data-next>Zettel gefunden, weiter zum Code</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Anagramm -->
+  <section class="screen screen--code" data-step="code" aria-labelledby="t-code">
+    <div class="code">
+      <h2 id="t-code" class="h-display h-display--sm">Knack den Code</h2>
+
+      <!-- Phase 1: Wörter vom Zettel eintippen -->
+      <form class="code-entry" id="codeEntry" autocomplete="off">
+        <p>Auf deinem Zettel stehen zwei Wörter. Tipp sie hier ab.</p>
+        <label class="type-in">
+          <span>Wörter vom Zettel</span>
+          <input id="letterInput" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        </label>
+        <p class="code__msg" id="entryMsg" role="status"></p>
+        <button class="btn btn--red btn--block" type="submit">Buchstaben übernehmen</button>
+      </form>
+
+      <!-- Phase 2: Klötze verschieben -->
+      <div class="code-play" id="codePlay" hidden>
+        <p>Aus diesen Buchstaben entstehen zwei neue Wörter. Setz sie in die Felder.</p>
+        <div class="slots" id="slots" aria-label="Lösungsfelder"></div>
+        <p class="code__msg" id="codeMsg" role="status"></p>
+        <div class="tray-wrap">
+          <div class="tray" id="tray" aria-label="Deine Buchstaben"></div>
+          <div class="tray-tools">
+            <button class="btn btn--ghost btn--small" type="button" id="backAll">Alle zurücklegen</button>
+            <button class="btn btn--ghost btn--small" type="button" id="reEnter">Neu eintippen</button>
+          </div>
+        </div>
+        <p class="muted small">Antippen setzt einen Buchstaben ins nächste freie Feld oder zurück nach unten. Ziehen verschiebt ihn oder tauscht zwei Buchstaben.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Finale -->
+  <section class="screen screen--final" data-step="finale" aria-labelledby="t-final">
+    <div class="garland" aria-hidden="true"><svg><use href="#zweig"/></svg><svg><use href="#zweig"/></svg></div>
+    <div class="snow" aria-hidden="true"></div>
+    <div class="center">
+      <svg class="final__hat" viewBox="0 0 120 90" aria-hidden="true"><use href="#muetze"/></svg>
+      <h2 id="t-final" class="h-display">Code geknackt!</h2>
+      <p class="final__word" id="finalWord"></p>
+      <p class="lead" id="finalText"></p>
+      <button class="btn btn--red" type="button" data-next>Ich habe ihn befreit</button>
+    </div>
+  </section>
+
+  <!-- 9 · Feier -->
+  <section class="screen screen--jubel" data-step="jubel" aria-labelledby="t-jubel">
+    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+    <div class="garland" aria-hidden="true"><svg><use href="#zweig"/></svg><svg><use href="#zweig"/></svg></div>
+    <div class="center jubel">
+      <div class="jubel__bells" aria-hidden="true">
+        <svg viewBox="0 0 60 70"><use href="#glocke"/></svg>
+        <svg viewBox="0 0 60 70"><use href="#glocke"/></svg>
+      </div>
+      <h2 id="t-jubel" class="h-display jubel__title"></h2>
+
+      <article class="poster" aria-label="Steckbrief">
+        <p class="poster__head">Gesucht</p>
+        <p class="poster__sub">wegen Internet-Diebstahl</p>
+        <div class="poster__photo">
+          <img id="posterPhoto" alt="Fahndungsfoto vom Weihnachtsmann" hidden>
+          <svg id="posterHat" viewBox="0 0 120 90" aria-hidden="true"><use href="#muetze"/></svg>
+          <span class="poster__stamp">Fall gelöst</span>
+        </div>
+        <div class="story" id="story"></div>
+      </article>
+
+      <p class="jubel__wish" id="jubelWish"></p>
+      <button class="btn btn--ghost" type="button" id="moreConfetti">Nochmal Konfetti</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Vollbild-Vorschau mit Pinch-Zoom -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bild vergrößert" hidden>
+  <div class="lightbox__frame" id="lbFrame">
+    <div class="lightbox__pan" id="lbPan"><img id="lbImg" alt="Ausschnitt eines Ortes im Haus, vergrößert" draggable="false"></div>
+  </div>
+  <p class="lightbox__hint">Mit zwei Fingern zoomen</p>
+  <button class="icon-btn lightbox__close" id="lbClose" type="button" aria-label="Vorschau schließen">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<!-- Neu-Start bestätigen -->
+<dialog class="confirm" id="confirmReset">
+  <form method="dialog">
+    <p>Die ganze Jagd von vorne beginnen?</p>
+    <div class="actions">
+      <button class="btn btn--ghost" value="cancel">Abbrechen</button>
+      <button class="btn btn--red" value="ok">Neu starten</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

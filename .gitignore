@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Automatisch von claude-mem angelegt, nur lokal
+.github/copilot-instructions.md
